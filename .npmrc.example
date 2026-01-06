@@ -1,0 +1,42 @@
+# =============================================================================
+# GitHub Packages Registry Konfigürasyonu
+# =============================================================================
+#
+# Bu dosyayı .npmrc olarak kopyalayın ve GITHUB_TOKEN'ı ayarlayın:
+#
+#   cp .npmrc.example .npmrc
+#
+# =============================================================================
+
+# @bkaratas scope'u için GitHub Packages registry'si
+@bkaratas:registry=https://npm.pkg.github.com
+
+# GitHub Token (iki yöntemden birini seçin)
+# -----------------------------------------------------------------------------
+
+# YÖNTEM 1: Doğrudan token (⚠️ DİKKAT: .npmrc'yi commit'lemeyin!)
+# //npm.pkg.github.com/:_authToken=ghp_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+# YÖNTEM 2: Environment variable (✅ ÖNERİLEN - daha güvenli)
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+
+# =============================================================================
+# Token Oluşturma
+# =============================================================================
+#
+# 1. GitHub → Settings → Developer Settings → Personal Access Tokens → Tokens (classic)
+# 2. "Generate new token (classic)" tıklayın
+# 3. Şu izinleri verin:
+#    ✅ write:packages
+#    ✅ read:packages
+#    ✅ delete:packages (opsiyonel)
+# 4. Token'ı kopyalayın
+#
+# Environment variable olarak ayarlamak için:
+#   export GITHUB_TOKEN=ghp_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+#
+# Veya shell profile'ınıza ekleyin (~/.zshrc veya ~/.bashrc):
+#   echo 'export GITHUB_TOKEN=ghp_XXX' >> ~/.zshrc
+#
+# =============================================================================
+

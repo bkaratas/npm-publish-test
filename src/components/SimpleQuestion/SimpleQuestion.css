@@ -1,0 +1,219 @@
+/* ==========================================================================
+   SimpleQuestion Component Styles
+   CSS Custom Properties ile kolayca özelleştirilebilir
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   CSS Custom Properties (Değişkenler)
+   Kullanıcılar bu değişkenleri override ederek stili özelleştirebilir
+   -------------------------------------------------------------------------- */
+.simple-question {
+  /* Renkler */
+  --sq-primary-color: #10b981;
+  --sq-primary-hover: #059669;
+  --sq-text-color: #111827;
+  --sq-text-secondary: #374151;
+  --sq-border-color: #e5e7eb;
+  --sq-border-hover: #9ca3af;
+  --sq-background: #ffffff;
+  --sq-background-hover: #f9fafb;
+  --sq-selected-bg: #ecfdf5;
+  --sq-selected-text: #065f46;
+  --sq-disabled-bg: #d1d5db;
+  --sq-disabled-text: #9ca3af;
+
+  /* Boyutlar */
+  --sq-max-width: 500px;
+  --sq-padding: 24px;
+  --sq-border-radius: 12px;
+  --sq-choice-radius: 8px;
+  --sq-gap: 8px;
+
+  /* Tipografi */
+  --sq-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --sq-title-size: 18px;
+  --sq-text-size: 14px;
+
+  /* Geçişler */
+  --sq-transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --------------------------------------------------------------------------
+   Ana Container
+   -------------------------------------------------------------------------- */
+.simple-question {
+  font-family: var(--sq-font-family);
+  max-width: var(--sq-max-width);
+  padding: var(--sq-padding);
+  border: 1px solid var(--sq-border-color);
+  border-radius: var(--sq-border-radius);
+  background: var(--sq-background);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.1),
+    0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+/* Disabled state */
+.simple-question--disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Başlık
+   -------------------------------------------------------------------------- */
+.simple-question__title {
+  margin: 0 0 16px 0;
+  font-size: var(--sq-title-size);
+  font-weight: 600;
+  color: var(--sq-text-color);
+  line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+   Seçenekler Container
+   -------------------------------------------------------------------------- */
+.simple-question__choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sq-gap);
+  margin-bottom: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   Seçenek Butonları
+   -------------------------------------------------------------------------- */
+.simple-question__choice {
+  position: relative;
+  padding: 12px 16px;
+  border: 2px solid var(--sq-border-color);
+  border-radius: var(--sq-choice-radius);
+  background: var(--sq-background);
+  font-family: inherit;
+  font-size: var(--sq-text-size);
+  color: var(--sq-text-secondary);
+  text-align: left;
+  cursor: pointer;
+  transition: var(--sq-transition);
+  outline: none;
+}
+
+/* Hover state */
+.simple-question__choice:hover:not(:disabled) {
+  border-color: var(--sq-border-hover);
+  background: var(--sq-background-hover);
+}
+
+/* Focus state (accessibility) */
+.simple-question__choice:focus-visible {
+  border-color: var(--sq-primary-color);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+/* Selected state */
+.simple-question__choice--selected {
+  border-color: var(--sq-primary-color);
+  background: var(--sq-selected-bg);
+  color: var(--sq-selected-text);
+}
+
+.simple-question__choice--selected:hover:not(:disabled) {
+  border-color: var(--sq-primary-hover);
+  background: var(--sq-selected-bg);
+}
+
+/* Checkmark indicator for selected */
+.simple-question__choice--selected::after {
+  content: '✓';
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--sq-primary-color);
+}
+
+/* Disabled state */
+.simple-question__choice:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* --------------------------------------------------------------------------
+   Gönder Butonu
+   -------------------------------------------------------------------------- */
+.simple-question__submit {
+  width: 100%;
+  padding: 12px 24px;
+  border: none;
+  border-radius: var(--sq-choice-radius);
+  background: var(--sq-primary-color);
+  font-family: inherit;
+  font-size: var(--sq-text-size);
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  transition: var(--sq-transition);
+  outline: none;
+}
+
+/* Hover state */
+.simple-question__submit:hover:not(:disabled) {
+  background: var(--sq-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Focus state */
+.simple-question__submit:focus-visible {
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.4);
+}
+
+/* Active state */
+.simple-question__submit:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Disabled state */
+.simple-question__submit:disabled {
+  background: var(--sq-disabled-bg);
+  color: var(--sq-disabled-text);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   Dark Mode Support (prefers-color-scheme)
+   -------------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  .simple-question {
+    --sq-text-color: #f9fafb;
+    --sq-text-secondary: #d1d5db;
+    --sq-border-color: #374151;
+    --sq-border-hover: #6b7280;
+    --sq-background: #1f2937;
+    --sq-background-hover: #374151;
+    --sq-selected-bg: #064e3b;
+    --sq-selected-text: #6ee7b7;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced Motion Support (accessibility)
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .simple-question,
+  .simple-question__choice,
+  .simple-question__submit {
+    transition: none;
+  }
+
+  .simple-question__submit:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
