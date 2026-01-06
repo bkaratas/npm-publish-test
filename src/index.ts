@@ -1,12 +1,12 @@
 /**
- * @bkaratas/questionnaire-test
+ * simple-question-react
  *
  * Basit questionnaire component kütüphanesi
  *
  * @example
  * ```tsx
- * import { SimpleQuestion } from '@bkaratas/questionnaire-test';
- * import '@bkaratas/questionnaire-test/styles.css';
+ * import { SimpleQuestion } from 'simple-question-react';
+ * import 'simple-question-react/styles.css';
  *
  * function App() {
  *   return (

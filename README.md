@@ -1,54 +1,43 @@
-# @bkaratas/questionnaire-test
+# simple-question-react
 
-Basit ve özelleştirilebilir questionnaire (anket) component'i - React için.
+A simple and customizable questionnaire component for React with TypeScript support.
 
-## Özellikler
+## Features
 
-- 🎯 **Basit Kullanım** - Minimal API ile hızlı entegrasyon
-- 📝 **TypeScript** - Full type safety ve IntelliSense desteği
-- 🎨 **Özelleştirilebilir** - CSS Custom Properties ile tema desteği
-- 🌙 **Dark Mode** - Otomatik sistem tercihi desteği
-- ♿ **Accessibility** - ARIA attributes ve keyboard navigation
-- 📦 **Tree-shakeable** - Sadece kullandığın kadar bundle
+- 🎯 **Simple to Use** - Minimal API for quick integration
+- 📝 **TypeScript** - Full type safety and IntelliSense support
+- 🎨 **Customizable** - CSS Custom Properties for theming
+- 🌙 **Dark Mode** - Automatic system preference support
+- ♿ **Accessibility** - ARIA attributes and keyboard navigation
+- 📦 **Tree-shakeable** - Only bundle what you use
 
-## Kurulum
-
-### 1. Registry Ayarı
-
-Projenizde `.npmrc` dosyası oluşturun:
+## Installation
 
 ```bash
-@bkaratas:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+npm install simple-question-react
 ```
 
-### 2. Paketi Kurun
+## Usage
 
-```bash
-npm install @bkaratas/questionnaire-test
-```
-
-## Kullanım
-
-### Temel Kullanım
+### Basic Usage
 
 ```tsx
-import { SimpleQuestion } from '@bkaratas/questionnaire-test';
-import '@bkaratas/questionnaire-test/styles.css';
+import { SimpleQuestion } from 'simple-question-react';
+import 'simple-question-react/styles.css';
 
 function App() {
   const handleSubmit = (choice) => {
-    console.log('Seçilen:', choice);
+    console.log('Selected:', choice);
   };
 
   return (
     <SimpleQuestion
-      title="En sevdiğiniz renk hangisi?"
+      title="What is your favorite color?"
       choices={[
-        { id: 1, text: 'Kırmızı' },
-        { id: 2, text: 'Mavi' },
-        { id: 3, text: 'Yeşil' },
-        { id: 4, text: 'Sarı' },
+        { id: 1, text: 'Red' },
+        { id: 2, text: 'Blue' },
+        { id: 3, text: 'Green' },
+        { id: 4, text: 'Yellow' },
       ]}
       onSubmit={handleSubmit}
     />
@@ -56,12 +45,12 @@ function App() {
 }
 ```
 
-### Gelişmiş Kullanım
+### Advanced Usage
 
 ```tsx
-import { SimpleQuestion } from '@bkaratas/questionnaire-test';
-import type { Choice } from '@bkaratas/questionnaire-test';
-import '@bkaratas/questionnaire-test/styles.css';
+import { SimpleQuestion } from 'simple-question-react';
+import type { Choice } from 'simple-question-react';
+import 'simple-question-react/styles.css';
 
 function Survey() {
   const handleSubmit = (choice: Choice) => {
@@ -72,14 +61,14 @@ function Survey() {
 
   return (
     <SimpleQuestion
-      title="Bu ürünü arkadaşlarınıza tavsiye eder misiniz?"
+      title="Would you recommend this product to your friends?"
       choices={[
-        { id: 'yes', text: 'Evet, kesinlikle', data: { score: 10 } },
-        { id: 'maybe', text: 'Belki', data: { score: 5 } },
-        { id: 'no', text: 'Hayır', data: { score: 0 } },
+        { id: 'yes', text: 'Yes, definitely', data: { score: 10 } },
+        { id: 'maybe', text: 'Maybe', data: { score: 5 } },
+        { id: 'no', text: 'No', data: { score: 0 } },
       ]}
       onSubmit={handleSubmit}
-      submitText="Devam Et"
+      submitText="Continue"
       defaultSelectedId="maybe"
       className="my-custom-class"
     />
@@ -91,94 +80,93 @@ function Survey() {
 
 ### SimpleQuestion Props
 
-| Prop | Tip | Zorunlu | Default | Açıklama |
-|------|-----|---------|---------|----------|
-| `title` | `string` | ✅ | - | Soru başlığı |
-| `choices` | `Choice[]` | ✅ | - | Seçenekler listesi |
-| `onSubmit` | `(choice: Choice) => void` | ❌ | - | Seçim gönderildiğinde çağrılır |
-| `submitText` | `string` | ❌ | `"Gönder"` | Gönder butonu metni |
-| `defaultSelectedId` | `string \| number` | ❌ | - | Başlangıçta seçili seçenek ID'si |
-| `disabled` | `boolean` | ❌ | `false` | Component'i devre dışı bırakır |
-| `className` | `string` | ❌ | - | Ek CSS class'ı |
+| Prop | Type | Required | Default | Description |
+|------|------|----------|---------|-------------|
+| `title` | `string` | ✅ | - | Question title |
+| `choices` | `Choice[]` | ✅ | - | List of choices |
+| `onSubmit` | `(choice: Choice) => void` | ❌ | - | Called when a choice is submitted |
+| `submitText` | `string` | ❌ | `"Submit"` | Submit button text |
+| `defaultSelectedId` | `string \| number` | ❌ | - | Initially selected choice ID |
+| `disabled` | `boolean` | ❌ | `false` | Disables the component |
+| `className` | `string` | ❌ | - | Additional CSS class |
 
 ### Choice Type
 
 ```typescript
 interface Choice {
-  id: string | number;      // Benzersiz tanımlayıcı
-  text: string;             // Görüntülenecek metin
-  data?: Record<string, unknown>;  // Opsiyonel ek veri
+  id: string | number;             // Unique identifier
+  text: string;                    // Display text
+  data?: Record<string, unknown>;  // Optional additional data
 }
 ```
 
-## Özelleştirme
+## Customization
 
 ### CSS Custom Properties
 
-Component'i CSS değişkenleriyle özelleştirebilirsiniz:
+Customize the component using CSS variables:
 
 ```css
 .simple-question {
-  /* Renkler */
-  --sq-primary-color: #3b82f6;      /* Ana renk (mavi) */
+  /* Colors */
+  --sq-primary-color: #3b82f6;      /* Primary color (blue) */
   --sq-primary-hover: #2563eb;
   --sq-text-color: #1f2937;
   --sq-background: #ffffff;
 
-  /* Boyutlar */
+  /* Dimensions */
   --sq-max-width: 600px;
   --sq-padding: 32px;
   --sq-border-radius: 16px;
 
-  /* Tipografi */
+  /* Typography */
   --sq-font-family: 'Inter', sans-serif;
   --sq-title-size: 20px;
 }
 ```
 
-### Tüm CSS Değişkenleri
+### All CSS Variables
 
-| Değişken | Default | Açıklama |
-|----------|---------|----------|
-| `--sq-primary-color` | `#10b981` | Ana tema rengi |
-| `--sq-primary-hover` | `#059669` | Hover durumu rengi |
-| `--sq-text-color` | `#111827` | Başlık metin rengi |
-| `--sq-text-secondary` | `#374151` | İkincil metin rengi |
-| `--sq-border-color` | `#e5e7eb` | Border rengi |
-| `--sq-background` | `#ffffff` | Arka plan rengi |
-| `--sq-max-width` | `500px` | Maksimum genişlik |
-| `--sq-padding` | `24px` | İç boşluk |
-| `--sq-border-radius` | `12px` | Köşe yuvarlaklığı |
-| `--sq-font-family` | `system-ui` | Font ailesi |
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `--sq-primary-color` | `#10b981` | Primary theme color |
+| `--sq-primary-hover` | `#059669` | Hover state color |
+| `--sq-text-color` | `#111827` | Title text color |
+| `--sq-text-secondary` | `#374151` | Secondary text color |
+| `--sq-border-color` | `#e5e7eb` | Border color |
+| `--sq-background` | `#ffffff` | Background color |
+| `--sq-max-width` | `500px` | Maximum width |
+| `--sq-padding` | `24px` | Inner padding |
+| `--sq-border-radius` | `12px` | Border radius |
+| `--sq-font-family` | `system-ui` | Font family |
 
 ## TypeScript
 
-Paket full TypeScript desteği sunar:
+The package provides full TypeScript support:
 
 ```typescript
-import { SimpleQuestion } from '@bkaratas/questionnaire-test';
-import type { SimpleQuestionProps, Choice } from '@bkaratas/questionnaire-test';
+import { SimpleQuestion } from 'simple-question-react';
+import type { SimpleQuestionProps, Choice } from 'simple-question-react';
 
 // Type-safe props
 const props: SimpleQuestionProps = {
-  title: 'Soru',
-  choices: [{ id: 1, text: 'Seçenek' }],
+  title: 'Question',
+  choices: [{ id: 1, text: 'Option' }],
 };
 
 // Type-safe callback
 const handleSubmit = (choice: Choice) => {
-  // choice.id, choice.text, choice.data hepsi typed
+  // choice.id, choice.text, choice.data are all typed
 };
 ```
 
-## Browser Desteği
+## Browser Support
 
-- Chrome (son 2 versiyon)
-- Firefox (son 2 versiyon)
-- Safari (son 2 versiyon)
-- Edge (son 2 versiyon)
+- Chrome (last 2 versions)
+- Firefox (last 2 versions)
+- Safari (last 2 versions)
+- Edge (last 2 versions)
 
-## Lisans
+## License
 
 MIT © Berat Karatas
-
